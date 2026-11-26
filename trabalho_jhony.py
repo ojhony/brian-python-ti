@@ -1,26 +1,26 @@
 estoque = [
     {
-       "codigo": 101,
-       "nome": "Notebook",
-       "preco": 3500.0,
-       'quantidade': 10,
+        "codigo": 101,
+        "nome": "Notebook",
+        "preco": 3500.0,
+        "quantidade": 10,
     },
 
     {
-        'codigo': 102,
-        'nome': 'Teclado mecânico',
-        'preco': 200,
-        'quantidade': 42,
+        "codigo": 102,
+        "nome": "Teclado mecânico",
+        "preco": 200,
+        "quantidade": 42,
     },
 
     {
-        'codigo': 103,
-        'nome': 'Mouse Gamer Sem Fio Redragon',
-        'preco': 90.0,
-        'quantidade': 23,
+        "codigo": 103,
+        "nome": "Mouse Gamer Sem Fio Redragon",
+        "preco": 90.0,
+        "quantidade": 23,
     }
-
 ]
+
 
 #exibir menu
 def exibir_menu():
@@ -31,50 +31,51 @@ def exibir_menu():
     print('4 - Remover produto')
     print('5 - Sair')
 
+
 #cadastrar
 def cadastrar_produto():
     print("\n--- CADASTRAR PRODUTO ---")
+
     try:
         codigo = int(input('Código do produto: '))
 
         for produto in estoque:
             if produto['codigo'] == codigo:
-                print('Erro! esse código já está cadastrado')
+                print('Erro! Esse código já está cadastrado.')
                 return
-        
-        nome = input('Nome do produto:').strip()
+
+        nome = input('Nome do produto: ').strip()
 
         if nome == "":
-            print('Erro! nome vazio')
+            print('Erro! Nome vazio.')
             return
-        
+
         preco = float(input('Preço do produto: '))
 
         if preco <= 0:
-            print('Erro! o produto não pode ser 0 ou negativo')
-            return
-        
-        quantidade = int(input('Quantidade dos produtos: '))
-        
-        if quantidade < 0:
-            print('Erro!  quantidade não pode ser negativa')
+            print('Erro! O preço não pode ser 0 ou negativo.')
             return
 
-        produto_novo = [
-            {
-                'codigo': codigo,
-                'nome': nome,
-                'preco': preco,
-                'quantidade': quantidade,
-            }
-        ]
+        quantidade = int(input('Quantidade dos produtos: '))
+
+        if quantidade < 0:
+            print('Erro! Quantidade não pode ser negativa.')
+            return
+
+        produto_novo = {
+            'codigo': codigo,
+            'nome': nome,
+            'preco': preco,
+            'quantidade': quantidade,
+        }
 
         estoque.append(produto_novo)
 
         print('Produto cadastrado com sucesso!')
 
     except ValueError:
-        print('Erro! digite um valor válido')
+        print('Erro! Digite um valor válido.')
+
 
 #listar
 def listar_produtos():
@@ -86,31 +87,33 @@ def listar_produtos():
 
     for produto in estoque:
         print('-------------------------')
-        print(f'Código: {produto['codigo']}')
-        print(f'Nome: {produto['nome']}')
-        print(f'Preço: {produto['preco']}')
-        print(f'Quantidade {produto['quantidade']}')
-    return
+        print(f"Código: {produto['codigo']}")
+        print(f"Nome: {produto['nome']}")
+        print(f"Preço: R$ {produto['preco']:.2f}")
+        print(f"Quantidade: {produto['quantidade']}")
 
+
+#buscar
 def buscar_produto():
-  print('\n--- BUSCAR PRODUTO ---')
+    print('\n--- BUSCAR PRODUTO ---')
 
-  try:
-      codigo = int(input('Informe o código: '))
+    try:
+        codigo = int(input('Informe o código: '))
 
-      for produto in estoque:
-        if produto['codigo'] == codigo:
-          print('\nProduto encontrado!!')
-          print('-------------------------')
-          print(f'Código: {produto['codigo']}')
-          print(f'Nome: {produto['nome']}')
-          print(f'Preço: {produto['preco']}')
-          print(f'Quantidade {produto['quantidade']}')
-          return
-        else:
-          print('Produto não encontrado!!')
-  except ValueError:
-    print('Erro! Digite um código numérico válido.')
+        for produto in estoque:
+            if produto['codigo'] == codigo:
+                print('\nProduto encontrado!')
+                print('-------------------------')
+                print(f"Código: {produto['codigo']}")
+                print(f"Nome: {produto['nome']}")
+                print(f"Preço: R$ {produto['preco']:.2f}")
+                print(f"Quantidade: {produto['quantidade']}")
+                return
+
+        print('Produto não encontrado!')
+
+    except ValueError:
+        print('Erro! Digite um código numérico válido.')
 
 
 #remover
@@ -122,7 +125,7 @@ def remover(lista):
         return
 
     try:
-        codigo = int(input("Digite o codigo do produto: "))
+        codigo = int(input("Digite o código do produto: "))
 
         encontrado = False
 
@@ -139,43 +142,44 @@ def remover(lista):
                     lista.pop(i)
                     print("Produto removido com sucesso!")
                 else:
-                    print("Remocao cancelada!")
+                    print("Remoção cancelada!")
 
                 encontrado = True
                 break
 
         if encontrado == False:
-            print("Produto nao encontrado!")
+            print("Produto não encontrado!")
 
     except ValueError:
-        print("Erro: Digite um codigo numerico valido!")
+        print("Erro: Digite um código numérico válido!")
+
 
 #menu
 while True:
-    
 
     exibir_menu()
-    print('')
-    menu = int(input('Escolha uma das opções: '))
 
-    if menu == 1:
-        cadastrar_produto()
-        
-    elif menu == 2:
-        listar_produtos()
-        
+    try:
+        menu = int(input('\nEscolha uma das opções: '))
 
-    elif menu == 3:
-        buscar_produto()
-        
+        if menu == 1:
+            cadastrar_produto()
 
-    elif menu == 4:
-        remover(estoque)
-        
+        elif menu == 2:
+            listar_produtos()
 
-    elif menu == 5:
-        print('Saindo do sistema...')
-        break
+        elif menu == 3:
+            buscar_produto()
 
-    else:
-        print('Opção inválida!')
+        elif menu == 4:
+            remover(estoque)
+
+        elif menu == 5:
+            print('Saindo do sistema...')
+            break
+
+        else:
+            print('Opção inválida!')
+
+    except ValueError:
+        print('Erro! Digite uma opção do menu.')
