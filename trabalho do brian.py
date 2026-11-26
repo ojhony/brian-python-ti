@@ -150,6 +150,7 @@ def remover(lista):
     except ValueError:
         print("Erro: Digite um codigo numerico valido!")
 
+#menu
 while True:
     
 
